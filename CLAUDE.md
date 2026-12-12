@@ -119,7 +119,6 @@ export const createData = createAsyncThunk(
 - **인터랙션**: 버튼 `hover:scale-[1.02]` / `active:scale-[.98]`.
 - **배심원 표현**: 이모지 대신 캐릭터 PNG (`JurorAvatar`, `CharacterImage`).
 - ⚠️ Tailwind는 **완전한 클래스 문자열만 스캔**함 — `bg-${x}` 동적 조합 금지, 전체 문자열(`bg-jj-red`)로 작성.
-- `docs/ui_example/*.html`은 **초기(네오브루탈) 목업** — 화면 구성 참고용, 스타일은 따르지 말 것.
 
 ### 인증 및 라우트 보호
 - 인증이 필요한 페이지는 `useAuth()` 훅의 `requireAuth()` 사용

@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // S3 + CloudFront 정적 호스팅용 정적 export
+  // 정적 export (Vercel 배포). 동적 라우트 대신 ?id= 쿼리스트링 사용
   output: 'export',
-  // 각 경로를 folder/index.html 로 생성 → S3 정적 호스팅 라우팅과 호환
+  // 각 경로를 folder/index.html 로 생성 (기존 /path/ URL 호환 유지)
   trailingSlash: true,
 
   turbopack: {
@@ -20,7 +20,7 @@ const nextConfig = {
     ],
   },
 
-  // 정적 export는 next의 headers()를 못 씀 → Permissions-Policy는 CloudFront 응답 헤더 정책으로 이관 예정
+  // 정적 export는 next의 headers()를 못 씀 → 응답 헤더(Permissions-Policy 등)가 필요하면 vercel.json headers로 설정
 }
 
 export default nextConfig
