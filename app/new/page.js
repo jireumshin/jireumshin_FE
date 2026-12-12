@@ -91,9 +91,11 @@ function NewTrialForm() {
         try {
           imageUrl = await uploadIfAny(image);
           if (versus) imageUrlB = await uploadIfAny(imageB);
-        } catch {
+        } catch (err) {
           toast.error(
-            "사진 업로드에 실패했어요. 다른 사진을 고르거나 사진을 빼고 다시 시도해주세요.",
+            typeof err === "string"
+              ? err
+              : "사진 업로드에 실패했어요. 다른 사진을 고르거나 사진을 빼고 다시 시도해주세요.",
           );
           return;
         } finally {
@@ -124,7 +126,8 @@ function NewTrialForm() {
       router.push(`/trial/?id=${created.id}`);
     } catch (err) {
       toast.error(
-        err?.message || "기소 접수에 실패했어요. 잠시 후 다시 시도해주세요.",
+        (typeof err === "string" ? err : err?.message) ||
+          "기소 접수에 실패했어요. 잠시 후 다시 시도해주세요.",
       );
     }
   };
