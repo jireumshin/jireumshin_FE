@@ -6218,6 +6218,7 @@ __metadata:
     sonner: ^2.0.7
     tailwind-merge: ^3.4.0
     tailwindcss: ^4
+    typescript: ^5
     zod: ^4.6.7
   languageName: unknown
   linkType: soft
@@ -8368,6 +8369,26 @@ __metadata:
     eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
     typescript: ">=4.8.4 <6.1.0"
   checksum: a5c98ad0bcc36992e4606ed46273f9ca0239b532964aefe8b82addb74655ceaa6a72c5eba4d587ab8155c0b45f149a9b1b665ff4bc714b403b31638523aaa7cd
+  languageName: node
+  linkType: hard
+
+"typescript@npm:^5":
+  version: 5.9.3
+  resolution: "typescript@npm:5.9.3"
+  bin:
+    tsc: bin/tsc
+    tsserver: bin/tsserver
+  checksum: 0d0ffb84f2cd072c3e164c79a2e5a1a1f4f168e84cb2882ff8967b92afe1def6c2a91f6838fb58b168428f9458c57a2ba06a6737711fdd87a256bbe83e9a217f
+  languageName: node
+  linkType: hard
+
+"typescript@patch:typescript@^5#~builtin<compat/typescript>":
+  version: 5.9.3
+  resolution: "typescript@patch:typescript@npm%3A5.9.3#~builtin<compat/typescript>::version=5.9.3&hash=29ae49"
+  bin:
+    tsc: bin/tsc
+    tsserver: bin/tsserver
+  checksum: 8bb8d86819ac86a498eada254cad7fb69c5f74778506c700c2a712daeaff21d3a6f51fd0d534fe16903cb010d1b74f89437a3d02d4d0ff5ca2ba9a4660de8497
   languageName: node
   linkType: hard
 

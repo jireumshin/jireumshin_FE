@@ -31,7 +31,8 @@ function VerdictView() {
   const cardRef = useRef(null);
 
   const { requireAuth } = useAuth();
-  const [phase, setPhase] = useState("loading"); // loading | ready | pending | error
+  const [loadPhase, setPhase] = useState("loading"); // loading | ready | pending | error
+  const phase = id ? loadPhase : "error"; // id 없는 잘못된 접근은 렌더 중 파생
   const [trial, setTrial] = useState(null);
   const [saving, setSaving] = useState(false);
   const [pubBusy, setPubBusy] = useState(false);
@@ -39,10 +40,7 @@ function VerdictView() {
 
   useEffect(() => {
     let alive = true;
-    if (!id) {
-      setPhase("error");
-      return;
-    }
+    if (!id) return;
     (async () => {
       try {
         const t = await dispatch(fetchTrial(id)).unwrap();

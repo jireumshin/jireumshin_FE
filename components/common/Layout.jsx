@@ -18,8 +18,6 @@ export default function Layout({
 }) {
   const scrollContainerRef = useRef(null);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
-  const [overlayOpacity, setOverlayOpacity] = useState(isLoading ? 1 : 0);
-  const [wasLoading, setWasLoading] = useState(isLoading);
 
   // 초기 렌더가 안정화될 때까지 짧게 로딩 오버레이 유지
   useEffect(() => {
@@ -27,18 +25,7 @@ export default function Layout({
     return () => clearTimeout(timer);
   }, []);
 
-  useEffect(() => {
-    if (isLoading) {
-      setOverlayOpacity(1);
-      setWasLoading(true);
-    } else if (wasLoading) {
-      setOverlayOpacity(0);
-      setWasLoading(false);
-    }
-  }, [isLoading, wasLoading]);
-
   const showLoadingOverlay = isInitialLoading || isLoading;
-  const currentOpacity = showLoadingOverlay ? 1 : overlayOpacity;
 
   return (
     <div className="flex h-svh justify-center">
@@ -77,17 +64,7 @@ export default function Layout({
 
         {/* 로딩 오버레이 */}
         {showLoadingOverlay && (
-          <div
-            className={`absolute inset-0 z-50 flex items-center justify-center bg-jj-app ${
-              showLoadingOverlay
-                ? ""
-                : "transition-opacity duration-500 ease-out"
-            }`}
-            style={{
-              opacity: currentOpacity,
-              pointerEvents: currentOpacity > 0 ? "auto" : "none",
-            }}
-          >
+          <div className="absolute inset-0 z-50 flex items-center justify-center bg-jj-app">
             <Loading />
           </div>
         )}

@@ -80,6 +80,7 @@ export default function LoginPage() {
 
   // OAuth는 브라우저 이동이 필요해 axios가 아니라 전체 페이지 이동으로 시작한다
   const startKakao = () => {
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- 외부 BE(OAuth) 주소로 이동
     window.location.href = `${API_BASE_URL}/auth/kakao`
   }
 

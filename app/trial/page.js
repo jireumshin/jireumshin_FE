@@ -36,17 +36,16 @@ function TrialResult() {
   const { isAuthenticated, initialized } = useAuth();
   const currentTrial = useSelector(selectors.getCurrentTrial);
 
-  const [phase, setPhase] = useState("loading"); // loading | deliberating | result | error
+  const [loadPhase, setPhase] = useState("loading"); // loading | deliberating | result | error
   const [trial, setTrial] = useState(null);
-  const [errMsg, setErrMsg] = useState("");
+  const [loadErr, setErrMsg] = useState("");
+  // id 없는 잘못된 접근은 렌더 중 파생 (effect 안 setState 지양)
+  const phase = id ? loadPhase : "error";
+  const errMsg = id ? loadErr : "잘못된 접근이에요";
 
   useEffect(() => {
     let alive = true;
-    if (!id) {
-      setErrMsg("잘못된 접근이에요");
-      setPhase("error");
-      return;
-    }
+    if (!id) return;
     (async () => {
       try {
         const t = await dispatch(fetchTrial(id)).unwrap();
